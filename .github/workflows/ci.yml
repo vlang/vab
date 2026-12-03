@@ -3,10 +3,11 @@ name: Code CI
 on:
   push:
     paths-ignore:
-      - "**.md"
-  pull_request:
-    paths-ignore:
-      - "**.md"
+    - "**.md"
+    branches-ignore:
+    - master
+    tags:
+    - "**"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref == 'refs/heads/master' && github.sha || github.ref }}
