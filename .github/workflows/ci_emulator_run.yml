@@ -41,7 +41,7 @@ jobs:
         path: vab
 
     - name: Simulate "v install vab"
-      run: mv vab ~/.vmodules
+      run: mkdir -p ~/.vmodules && mv vab ~/.vmodules
 
     - name: Build vab
       run: v -g ~/.vmodules/vab

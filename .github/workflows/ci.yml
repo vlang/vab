@@ -43,7 +43,7 @@ jobs:
     #  run: mv vab ~/.vmodules
 
     - name: Symlink as module
-      run: sudo ln -s $(pwd)/vab ~/.vmodules/vab # Workaround for doing `mv vab ~/.vmodules`
+      run: mkdir -p ~/.vmodules && sudo ln -s $(pwd)/vab ~/.vmodules/vab # Workaround for doing `mv vab ~/.vmodules`
 
     - name: Build vab with -skip-unused
       run: v -skip-unused ~/.vmodules/vab
@@ -78,7 +78,7 @@ jobs:
         path: vab
 
     - name: Simulate "v install vab"
-      run: mv vab ~/.vmodules
+      run: mkdir -p ~/.vmodules && mv vab ~/.vmodules
 
     - name: Build vab with -prod
       run: v -prod ~/.vmodules/vab
@@ -142,7 +142,7 @@ jobs:
         path: vab
 
     - name: Simulate "v install vab"
-      run: mv vab ~/.vmodules
+      run: mkdir -p ~/.vmodules && mv vab ~/.vmodules
 
     - name: Build vab with -prod
       run: v -prod  ~/.vmodules/vab
@@ -213,7 +213,7 @@ jobs:
         path: sdl
 
     - name: Simulate "v install sdl"
-      run: mv sdl ~/.vmodules
+      run: mkdir -p ~/.vmodules && mv sdl ~/.vmodules
 
     - name: Setup vlang/sdl
       run: v ~/.vmodules/sdl/setup.vsh
@@ -225,6 +225,7 @@ jobs:
 
     - name: Install vab
       run: |
+        mkdir -p ~/.vmodules
         mv vab ~/.vmodules
         v -g ~/.vmodules/vab
         sudo ln -s ~/.vmodules/vab/vab /usr/local/bin/vab
@@ -263,7 +264,7 @@ jobs:
         path: vab
 
     - name: Simulate "v install vab"
-      run: mv vab ~/.vmodules
+      run: mkdir -p ~/.vmodules && mv vab ~/.vmodules
 
     - name: Build vab
       run: v -g ~/.vmodules/vab
@@ -305,7 +306,7 @@ jobs:
         path: vab
 
     - name: Simulate "v install vab"
-      run: mv vab ~/.vmodules/
+      run: mkdir -p ~/.vmodules && mv vab ~/.vmodules/
 
     - name: Build vab
       run: v -g ~/.vmodules/vab
@@ -352,7 +353,7 @@ jobs:
         path: vab
 
     - name: Simulate "v install vab"
-      run: Move-Item -Path .\vab -Destination $HOME\.vmodules\vab -force
+      run: New-Item -ItemType Directory -Force -Path $HOME\.vmodules | Out-Null; Move-Item -Path .\vab -Destination $HOME\.vmodules\vab -force
 
 # TODO: fails on Windows
 #    - name: Build vab with -prod
@@ -421,7 +422,7 @@ jobs:
         path: vab
 
     - name: Simulate "v install vab"
-      run: mv vab ~/.vmodules
+      run: mkdir -p ~/.vmodules && mv vab ~/.vmodules
 
     - name: Build vab with -prod
       run: v -prod ~/.vmodules/vab
