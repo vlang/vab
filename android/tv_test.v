@@ -35,3 +35,13 @@ fn test_apply_android_tv_manifest_without_banner() {
 	tv := apply_android_tv_manifest(tv_test_manifest, '')
 	assert tv.contains('android:banner') == false
 }
+
+fn test_apply_android_tv_only_manifest() {
+	tv := apply_android_tv_manifest(tv_test_manifest, '@drawable/banner')
+	only := apply_android_tv_only_manifest(tv)
+	assert only.contains('android.software.leanback" android:required="true"')
+	assert only.contains('<category android:name="android.intent.category.LEANBACK_LAUNCHER"/>')
+	assert only.contains('android.intent.category.LAUNCHER') == false
+	assert only.count('<category') == 1
+	assert apply_android_tv_only_manifest(only) == only
+}

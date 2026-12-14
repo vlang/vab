@@ -239,7 +239,8 @@ minimize any further confusion.
 declares the leanback and touchscreen features as optional, asks for landscape
 orientation, and sets the TV banner. `--tv-banner <file.png>` copies a 320x180
 banner to `res/drawable/banner.png`; without it the launcher icon is used as the
-banner.
+banner. `--tv-only` implies `--tv`, makes the leanback feature required and
+removes the phone launcher category.
 
 ```bash
 vab --tv --tv-banner /path/to/banner.png --package-id org.example.tv /path/to/app

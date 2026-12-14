@@ -54,3 +54,35 @@ pub fn apply_android_tv_manifest(manifest string, banner_ref string) string {
 	}
 	return result
 }
+
+// apply_android_tv_only_manifest turns a manifest prepared for Android TV into
+// a TV-only one: the leanback feature becomes required and the phone launcher
+// category is removed, so stores only offer the app on TV devices. Run it after
+// apply_android_tv_manifest.
+pub fn apply_android_tv_only_manifest(manifest string) string {
+	mut result := manifest.replace('android:name="android.software.leanback" android:required="false"',
+		'android:name="android.software.leanback" android:required="true"')
+	launcher := result.index('android.intent.category.LAUNCHER') or { -1 }
+	if launcher >= 0 {
+		mut tag_start := launcher
+		for tag_start > 0 && result[tag_start] != `<` {
+			tag_start--
+		}
+		mut line_start := tag_start
+		for line_start > 0 && (result[line_start - 1] == ` ` || result[line_start - 1] == `\t`) {
+			line_start--
+		}
+		gt := result[launcher..].index_u8(`>`)
+		if gt >= 0 {
+			mut line_end := launcher + gt + 1
+			if line_end < result.len && result[line_end] == `\r` {
+				line_end++
+			}
+			if line_end < result.len && result[line_end] == `\n` {
+				line_end++
+			}
+			result = result[..line_start] + result[line_end..]
+		}
+	}
+	return result
+}

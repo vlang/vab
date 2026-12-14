@@ -46,6 +46,7 @@ pub:
 	base_files      string = default_base_files_path
 	overrides_path  string // Path to user provided files that will override `base_files`. `java` (and later `kotlin` TODO) subdirs are recognized
 	tv              bool   // package as an Android TV app: leanback launcher, banner, landscape
+	tv_only         bool   // TV only: leanback required and no phone launcher category
 	tv_banner       string // optional 320x180 banner image copied to res/drawable/banner.png
 	prepare_base_fn fn (PackageOptions) !PackageBase = prepare_package_base // function used to prepare package base files
 	// Defaults (allows for runtime redefinition)
@@ -1181,12 +1182,15 @@ pub fn prepare_package_base(opt PackageOptions) !PackageBase {
 			os.write_file(manifest_path, manifest) or { return error('${@FN}: ${err}') }
 		}
 	}
-	if opt.tv {
+	if opt.tv || opt.tv_only {
 		manifest_path := os.join_path(package_path, 'AndroidManifest.xml')
 		if os.is_file(manifest_path) {
 			banner_ref := if opt.tv_banner != '' { '@drawable/banner' } else { '@mipmap/icon' }
 			mut manifest := os.read_file(manifest_path) or { return error('${@FN}: ${err}') }
 			manifest = apply_android_tv_manifest(manifest, banner_ref)
+			if opt.tv_only {
+				manifest = apply_android_tv_only_manifest(manifest)
+			}
 			os.write_file(manifest_path, manifest) or { return error('${@FN}: ${err}') }
 		}
 		if opt.tv_banner != '' {
