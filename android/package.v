@@ -154,7 +154,7 @@ fn package_apk(opt PackageOptions) ! {
 			' error converting jdk_version "${java.jdk_version()}" to semantic version.\nsemver: ${err}')
 	}
 
-	javac := os.join_path(java.jdk_bin_path(), 'javac')
+	javac := os.quoted_path(os.join_path(java.jdk_bin_path(), 'javac'))
 	aapt := os.join_path(build_tools_path, 'aapt')
 	mut dx := os.join_path(build_tools_path, 'dx')
 	mut d8 := os.join_path(build_tools_path, 'd8') // Not available prior to build-tools v28.0.1
@@ -509,7 +509,7 @@ fn package_aab(opt PackageOptions) ! {
 	}
 
 	java_exe := os.join_path(java.jre_bin_path(), 'java')
-	javac := os.join_path(java.jdk_bin_path(), 'javac')
+	javac := os.quoted_path(os.join_path(java.jdk_bin_path(), 'javac'))
 	jarsigner := os.join_path(java.jdk_bin_path(), 'jarsigner')
 	mut dx := os.join_path(build_tools_path, 'dx')
 	mut d8 := os.join_path(build_tools_path, 'd8') // Not available prior to build-tools v28.0.1
