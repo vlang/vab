@@ -14,9 +14,13 @@ const tv_test_manifest = '<?xml version="1.0" encoding="utf-8"?>
 
 fn test_apply_android_tv_manifest_adds_tv_entries() {
 	tv := apply_android_tv_manifest(tv_test_manifest, '@drawable/banner')
+	assert tv.starts_with('<?xml')
 	assert tv.contains('android.software.leanback')
 	assert tv.contains('android.hardware.touchscreen')
-	assert tv.contains('android.intent.category.LEANBACK_LAUNCHER')
+	launcher := tv.index('android.intent.category.LAUNCHER') or { -1 }
+	leanback := tv.index('android.intent.category.LEANBACK_LAUNCHER') or { -1 }
+	assert launcher >= 0
+	assert leanback > launcher
 	assert tv.contains('android:banner="@drawable/banner"')
 	assert tv.contains('android:screenOrientation="landscape"')
 }
