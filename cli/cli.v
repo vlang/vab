@@ -185,6 +185,9 @@ pub fn args_to_options(arguments []string, defaults Options) !(Options, &flag.Fl
 		package_id:             fp.string('package-id', 0, defaults.package_id, 'App package ID (e.g. "org.company.app")')
 		package_overrides_path: fp.string('package-overrides', 0, defaults.package_overrides_path,
 			'Package file overrides path (e.g. "/tmp/java")')
+		tv:        fp.bool('tv', 0, defaults.tv, 'Package as an Android TV app (leanback launcher, TV banner, landscape)')
+		tv_only:   fp.bool('tv-only', 0, defaults.tv_only, 'Package as an Android TV-only app (implies --tv; leanback required, no phone launcher)')
+		tv_banner: fp.string('tv-banner', 0, defaults.tv_banner, 'Android TV banner image (320x180 PNG) copied to res/drawable/banner.png')
 		package_format:         fp.string('package', `p`, defaults.package_format, 'App package format. Any of ${android.supported_package_formats}')
 		activity_name:          fp.string('activity-name', 0, defaults.activity_name,
 			'The name of the main activity (e.g. "VActivity")')

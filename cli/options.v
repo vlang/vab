@@ -73,6 +73,9 @@ pub mut:
 	keystore_password       string   @[ignore] // Resolved at runtime via env var see: Options.resolve()
 	keystore_alias_password string   @[ignore] // Resolved at runtime via env var see: Options.resolve()
 	package_overrides_path  string   @[long: 'package-overrides'; xdoc: 'Package file overrides path (e.g. "/tmp/java")']
+	tv                      bool     @[xdoc: 'Package as an Android TV app (leanback launcher, TV banner, landscape)']
+	tv_only                 bool     @[long: 'tv-only'; xdoc: 'Package as an Android TV-only app (implies --tv; leanback required, no phone launcher)']
+	tv_banner               string   @[long: 'tv-banner'; xdoc: 'Android TV banner image (320x180 PNG) copied to res/drawable/banner.png']
 	// Build specifics
 	build_tools     string @[xdoc: 'Version of build-tools to use (--list-build-tools)']
 	api_level       string @[long: 'api'; xdoc: 'Android API level to use (--list-apis)']
@@ -918,6 +921,9 @@ pub fn (opt &Options) as_android_package_options() android.PackageOptions {
 		libs_extra:      opt.libs_extra
 		output_file:     opt.output
 		overrides_path:  opt.package_overrides_path
+		tv:              opt.tv
+		tv_only:         opt.tv_only
+		tv_banner:       opt.tv_banner
 		// Transfer defaults
 		default_package_id:    opt.default_package_id
 		default_activity_name: opt.default_activity_name

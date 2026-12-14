@@ -233,6 +233,25 @@ where it serves somewhat similar purposes.
 *`vab` does not treat any `jni` directories specially*, only the above mentioned to
 minimize any further confusion.
 
+## Android TV
+
+`--tv` packages the app for Android TV: it adds the leanback launcher category,
+declares the leanback and touchscreen features as optional, asks for landscape
+orientation, and sets the TV banner. `--tv-banner <file.png>` copies a 320x180
+banner to `res/drawable/banner.png`; without it the launcher icon is used as the
+banner. `--tv-only` implies `--tv`, makes the leanback feature required and
+removes the phone launcher category.
+
+```bash
+vab --tv --tv-banner /path/to/banner.png --package-id org.example.tv /path/to/app
+```
+
+The TV entries are applied on top of the prepared manifest, including a manifest
+provided with `--package-overrides`, so an override only has to carry the
+entries that differ from vab's defaults. Drop
+`android.intent.category.LAUNCHER` from an override if the app should not appear
+on phones.
+
 # Examples
 
 The following are some useful examples, please contribute to this section if you think something
