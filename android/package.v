@@ -45,6 +45,8 @@ pub:
 	keystore        Keystore
 	base_files      string = default_base_files_path
 	overrides_path  string // Path to user provided files that will override `base_files`. `java` (and later `kotlin` TODO) subdirs are recognized
+	tv              bool   // package as an Android TV app: leanback launcher, banner, landscape
+	tv_banner       string // optional 320x180 banner image copied to res/drawable/banner.png
 	prepare_base_fn fn (PackageOptions) !PackageBase = prepare_package_base // function used to prepare package base files
 	// Defaults (allows for runtime redefinition)
 	default_package_id    string // Reserved for defining the default package_id at runtime
@@ -1177,6 +1179,25 @@ pub fn prepare_package_base(opt PackageOptions) !PackageBase {
 			}
 
 			os.write_file(manifest_path, manifest) or { return error('${@FN}: ${err}') }
+		}
+	}
+	if opt.tv {
+		manifest_path := os.join_path(package_path, 'AndroidManifest.xml')
+		if os.is_file(manifest_path) {
+			banner_ref := if opt.tv_banner != '' { '@drawable/banner' } else { '@mipmap/icon' }
+			mut manifest := os.read_file(manifest_path) or { return error('${@FN}: ${err}') }
+			manifest = apply_android_tv_manifest(manifest, banner_ref)
+			os.write_file(manifest_path, manifest) or { return error('${@FN}: ${err}') }
+		}
+		if opt.tv_banner != '' {
+			if !os.is_file(opt.tv_banner) {
+				return error('${@FN}: TV banner "${opt.tv_banner}" is not a file')
+			}
+			banner_dir := os.join_path(package_path, 'res', 'drawable')
+			paths.ensure(banner_dir) or { return error('${@FN}: ${err}') }
+			os.cp(opt.tv_banner, os.join_path(banner_dir, 'banner.png')) or {
+				return error('${@FN}: ${err}')
+			}
 		}
 	}
 	// Replace in res/values/strings.xml
